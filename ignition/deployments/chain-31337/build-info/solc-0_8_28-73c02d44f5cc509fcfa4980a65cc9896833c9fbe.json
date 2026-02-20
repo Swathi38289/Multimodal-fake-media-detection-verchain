@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-73c02d44f5cc509fcfa4980a65cc9896833c9fbe",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/MediaAuthenticity.sol": "project/contracts/MediaAuthenticity.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/MediaAuthenticity.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\ncontract MediaAuthenticity {\n    struct MediaRecord {\n        string mediaID;    \n        string nlpLabel;   \n        uint256 confidence; \n        address verifiedBy; \n        uint256 timestamp;\n    }\n\n    mapping(string => MediaRecord) public registry;\n\n    event DetectionLogged(string mediaID, string label, uint256 score);\n\n    function recordDetection(string memory _id, string memory _label, uint256 _score) public {\n        registry[_id] = MediaRecord(_id, _label, _score, msg.sender, block.timestamp);\n        emit DetectionLogged(_id, _label, _score);\n    }\n\n    // THIS IS THE MISSING FUNCTION THAT CAUSED THE ERROR\n    function getRecord(string memory _id) public view returns (MediaRecord memory) {\n        return registry[_id];\n    }\n}"
+      }
+    }
+  }
+}
